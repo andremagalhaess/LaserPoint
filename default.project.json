@@ -22,10 +22,16 @@
         },
         "PlayerEliminated": {
           "$className": "RemoteEvent"
+        },
+        "MatchEnded": {
+          "$className": "RemoteEvent"
         }
       },
       "Assets": {
         "$className": "Folder"
+      },
+      "MatchState": {
+        "$className": "Configuration"
       }
     },
     "ServerScriptService": {
@@ -42,430 +48,3452 @@
         "$path": "src/character"
       }
     },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
+    "Teams": {
+      "$className": "Teams"
+    },
+    "Lighting": {
+      "$properties": {
+        "ClockTime": 17.6,
+        "Brightness": 2.2,
+        "Ambient": [
+          0.42,
+          0.42,
+          0.52
+        ],
+        "OutdoorAmbient": [
+          0.5,
+          0.5,
+          0.62
+        ],
+        "GlobalShadows": true,
+        "EnvironmentDiffuseScale": 1,
+        "EnvironmentSpecularScale": 0.6
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": {
+          "Intensity": 0.35,
+          "Size": 16,
+          "Threshold": 2
+        }
+      },
+      "ColorCorrection": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": {
+          "Contrast": 0.08,
+          "Saturation": 0.1
+        }
+      }
+    },
     "Workspace": {
       "Maps": {
         "$className": "Folder",
-        "TestArena": {
+        "Nexus": {
           "$className": "Folder",
-          "Floor": {
-            "$className": "Part",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                200,
-                2,
-                200
-              ],
-              "Color": [
-                0.12,
-                0.13,
-                0.18
-              ],
-              "Material": "SmoothPlastic",
-              "CFrame": {
+          "Structure": {
+            "$className": "Folder",
+            "Floor": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  160,
+                  2,
+                  240
+                ],
                 "CFrame": {
-                  "position": [
-                    0,
-                    -1,
-                    0
-                  ],
-                  "orientation": [
-                    [
-                      1,
+                  "CFrame": {
+                    "position": [
                       0,
+                      -1,
                       0
                     ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
                     ]
-                  ]
-                }
+                  }
+                },
+                "Color": [
+                  0.3,
+                  0.32,
+                  0.4
+                ],
+                "Material": "Concrete"
+              }
+            },
+            "WallWest": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  18,
+                  240
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -81.0,
+                      9.0,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "WallEast": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  18,
+                  240
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      81.0,
+                      9.0,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "WallNorth": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  164,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      9.0,
+                      -121.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "WallSouth": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  164,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      9.0,
+                      121.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "SpawnWallAzul1": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  18,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -71.0,
+                      9.0,
+                      -92
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "SpawnWallAzul2": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  38,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -27.0,
+                      9.0,
+                      -92
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "SpawnWallAzul3": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  38,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      27.0,
+                      9.0,
+                      -92
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "SpawnWallAzul4": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  18,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      71.0,
+                      9.0,
+                      -92
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "SpawnWallVermelho1": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  18,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -71.0,
+                      9.0,
+                      92
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "SpawnWallVermelho2": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  38,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -27.0,
+                      9.0,
+                      92
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "SpawnWallVermelho3": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  38,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      27.0,
+                      9.0,
+                      92
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "SpawnWallVermelho4": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  18,
+                  18,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      71.0,
+                      9.0,
+                      92
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "LaneWestA": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  14,
+                  42
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -28,
+                      7.0,
+                      -53.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "LaneWestB": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  14,
+                  40
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -28,
+                      7.0,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "LaneWestC": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  14,
+                  42
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -28,
+                      7.0,
+                      53.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "LaneEastA": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  14,
+                  42
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      28,
+                      7.0,
+                      -53.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "LaneEastB": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  14,
+                  40
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      28,
+                      7.0,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "LaneEastC": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  14,
+                  42
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      28,
+                      7.0,
+                      53.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "CoreBase": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  16,
+                  2,
+                  16
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      1,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "Core": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  14,
+                  6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      9,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.35,
+                  0.15,
+                  0.7
+                ],
+                "Material": "Glass",
+                "Transparency": 0.2
+              }
+            },
+            "CorePillar1": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  16,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7,
+                      8,
+                      -7
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "CorePillar2": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  16,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7,
+                      8,
+                      -7
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "CorePillar3": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  16,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -7,
+                      8,
+                      7
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "CorePillar4": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2,
+                  16,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      7,
+                      8,
+                      7
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "WestPlatform": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  14,
+                  1,
+                  24
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      6,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestPlatformRailA": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  14,
+                  3,
+                  0.6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      8,
+                      -12
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "WestPlatformRailB": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  14,
+                  3,
+                  0.6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      8,
+                      12
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.4,
+                  0.42,
+                  0.54
+                ],
+                "Material": "Metal"
+              }
+            },
+            "WestStairNorth1": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  1,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      0.5,
+                      -25.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairSouth1": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  1,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      0.5,
+                      25.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairNorth2": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  2,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      1.0,
+                      -23.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairSouth2": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  2,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      1.0,
+                      23.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairNorth3": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  3,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      1.5,
+                      -20.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairSouth3": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  3,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      1.5,
+                      20.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairNorth4": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  4,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      2.0,
+                      -18.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairSouth4": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  4,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      2.0,
+                      18.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairNorth5": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  5,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      2.5,
+                      -15.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairSouth5": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  5,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      2.5,
+                      15.75
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairNorth6": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  6,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      3.0,
+                      -13.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
+              }
+            },
+            "WestStairSouth6": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  10,
+                  6,
+                  2.5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -70,
+                      3.0,
+                      13.25
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "DiamondPlate"
               }
             }
           },
-          "CoverCenter": {
-            "$className": "Part",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                12,
-                6,
-                2
-              ],
-              "Color": [
-                0.25,
-                0.22,
-                0.45
-              ],
-              "Material": "SmoothPlastic",
-              "CFrame": {
+          "Cover": {
+            "$className": "Folder",
+            "MidBlueBarrier": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  12,
+                  5,
+                  2
+                ],
                 "CFrame": {
-                  "position": [
-                    0,
-                    3,
-                    0
-                  ],
-                  "orientation": [
-                    [
-                      1,
+                  "CFrame": {
+                    "position": [
                       0,
-                      0
+                      2.5,
+                      -48
                     ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
                     ]
-                  ]
-                }
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "MidRedBarrier": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  12,
+                  5,
+                  2
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      2.5,
+                      48
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "MidCrate1": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  5,
+                  5,
+                  5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -16,
+                      2.5,
+                      -24
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "MidCrate2": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  5,
+                  5,
+                  5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      16,
+                      2.5,
+                      -24
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "MidCrate3": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  5,
+                  5,
+                  5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -16,
+                      2.5,
+                      24
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "MidCrate4": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  5,
+                  5,
+                  5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      16,
+                      2.5,
+                      24
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "WestCrate1": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  5,
+                  6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -54,
+                      2.5,
+                      -60
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "WestCrate2": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  5,
+                  4,
+                  8
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -42,
+                      2.0,
+                      -32
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "WestCrate3": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  6,
+                  6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -62,
+                      3.0,
+                      -8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "WestCrate4": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  8,
+                  4,
+                  5
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -46,
+                      2.0,
+                      14
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "WestCrate5": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  5,
+                  6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -58,
+                      2.5,
+                      38
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "WestCrate6": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  5,
+                  4,
+                  8
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -40,
+                      2.0,
+                      62
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.46,
+                  0.4,
+                  0.7
+                ],
+                "Material": "SmoothPlastic"
+              }
+            },
+            "EastPipe1": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  18,
+                  3,
+                  3
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      52,
+                      1.5,
+                      -58
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "EastPipe2": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  3,
+                  6,
+                  14
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      62,
+                      3.0,
+                      -30
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "EastPipe3": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  14,
+                  3,
+                  3
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      44,
+                      1.5,
+                      -6
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "EastPipe4": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  3,
+                  6,
+                  14
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      60,
+                      3.0,
+                      18
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "EastPipe5": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  18,
+                  3,
+                  3
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      48,
+                      1.5,
+                      42
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
+              }
+            },
+            "EastPipe6": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  3,
+                  5,
+                  8
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      66,
+                      2.5,
+                      62
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.57,
+                  0.64
+                ],
+                "Material": "Metal"
               }
             }
           },
-          "CoverNorthWest": {
-            "$className": "Part",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                8,
-                6,
-                2
-              ],
-              "Color": [
-                0.25,
-                0.22,
-                0.45
-              ],
-              "Material": "SmoothPlastic",
-              "CFrame": {
+          "Accents": {
+            "$className": "Folder",
+            "LaneWestATrim": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2.2,
+                  0.4,
+                  42
+                ],
                 "CFrame": {
-                  "position": [
-                    -24,
-                    3,
-                    -18
-                  ],
-                  "orientation": [
-                    [
-                      1,
-                      0,
-                      0
+                  "CFrame": {
+                    "position": [
+                      -28,
+                      14.2,
+                      -53.0
                     ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
                     ]
-                  ]
-                }
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "LaneWestBTrim": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2.2,
+                  0.4,
+                  40
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -28,
+                      14.2,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "LaneWestCTrim": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2.2,
+                  0.4,
+                  42
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -28,
+                      14.2,
+                      53.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "LaneEastATrim": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2.2,
+                  0.4,
+                  42
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      28,
+                      14.2,
+                      -53.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "LaneEastBTrim": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2.2,
+                  0.4,
+                  40
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      28,
+                      14.2,
+                      0.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "LaneEastCTrim": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  2.2,
+                  0.4,
+                  42
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      28,
+                      14.2,
+                      53.0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "CoreLight": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  3,
+                  12,
+                  3
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      9,
+                      0
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "EastPipeLightA": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  18.2,
+                  0.3,
+                  0.3
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      52,
+                      3.15,
+                      -58
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "EastPipeLightB": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  18.2,
+                  0.3,
+                  0.3
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      48,
+                      3.15,
+                      42
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.55,
+                  0.25,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "FloorStripAzul": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  156,
+                  0.1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      0.05,
+                      -90
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.0,
+                  0.9,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "FloorStripVermelho": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  156,
+                  0.1,
+                  1
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      0.05,
+                      90
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  1.0,
+                  0.2,
+                  0.35
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "WallStripAzul": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  164,
+                  0.5,
+                  0.3
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      12,
+                      -119.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  0.0,
+                  0.9,
+                  1.0
+                ],
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "WallStripVermelho": {
+              "$className": "Part",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  164,
+                  0.5,
+                  0.3
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      0,
+                      12,
+                      119.8
+                    ],
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                "Color": [
+                  1.0,
+                  0.2,
+                  0.35
+                ],
+                "Material": "Neon",
+                "CastShadow": false
               }
             }
           },
-          "CoverNorthEast": {
-            "$className": "Part",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                8,
-                6,
-                2
-              ],
-              "Color": [
-                0.25,
-                0.22,
-                0.45
-              ],
-              "Material": "SmoothPlastic",
-              "CFrame": {
+          "SpawnsAzul": {
+            "$className": "Folder",
+            "Spawn1": {
+              "$className": "SpawnLocation",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  1,
+                  6
+                ],
                 "CFrame": {
-                  "position": [
-                    24,
-                    3,
-                    -18
-                  ],
-                  "orientation": [
-                    [
-                      1,
-                      0,
-                      0
+                  "CFrame": {
+                    "position": [
+                      -24,
+                      0.5,
+                      -106
                     ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
                     ]
-                  ]
-                }
+                  }
+                },
+                "Duration": 2,
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "Spawn2": {
+              "$className": "SpawnLocation",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  1,
+                  6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      -8,
+                      0.5,
+                      -106
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                },
+                "Duration": 2,
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "Spawn3": {
+              "$className": "SpawnLocation",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  1,
+                  6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      8,
+                      0.5,
+                      -106
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                },
+                "Duration": 2,
+                "Material": "Neon",
+                "CastShadow": false
+              }
+            },
+            "Spawn4": {
+              "$className": "SpawnLocation",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  1,
+                  6
+                ],
+                "CFrame": {
+                  "CFrame": {
+                    "position": [
+                      24,
+                      0.5,
+                      -106
+                    ],
+                    "orientation": [
+                      [
+                        -1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        -1
+                      ]
+                    ]
+                  }
+                },
+                "Duration": 2,
+                "Material": "Neon",
+                "CastShadow": false
               }
             }
           },
-          "CoverSouthWest": {
-            "$className": "Part",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                8,
-                6,
-                2
-              ],
-              "Color": [
-                0.25,
-                0.22,
-                0.45
-              ],
-              "Material": "SmoothPlastic",
-              "CFrame": {
+          "SpawnsVermelho": {
+            "$className": "Folder",
+            "Spawn1": {
+              "$className": "SpawnLocation",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  1,
+                  6
+                ],
                 "CFrame": {
-                  "position": [
-                    -24,
-                    3,
-                    18
-                  ],
-                  "orientation": [
-                    [
-                      1,
-                      0,
-                      0
+                  "CFrame": {
+                    "position": [
+                      -24,
+                      0.5,
+                      106
                     ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
                     ]
-                  ]
-                }
+                  }
+                },
+                "Duration": 2,
+                "Material": "Neon",
+                "CastShadow": false
               }
-            }
-          },
-          "CoverSouthEast": {
-            "$className": "Part",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                8,
-                6,
-                2
-              ],
-              "Color": [
-                0.25,
-                0.22,
-                0.45
-              ],
-              "Material": "SmoothPlastic",
-              "CFrame": {
+            },
+            "Spawn2": {
+              "$className": "SpawnLocation",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  1,
+                  6
+                ],
                 "CFrame": {
-                  "position": [
-                    24,
-                    3,
-                    18
-                  ],
-                  "orientation": [
-                    [
-                      1,
-                      0,
-                      0
+                  "CFrame": {
+                    "position": [
+                      -8,
+                      0.5,
+                      106
                     ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
                     ]
-                  ]
-                }
+                  }
+                },
+                "Duration": 2,
+                "Material": "Neon",
+                "CastShadow": false
               }
-            }
-          },
-          "PillarWest": {
-            "$className": "Part",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                4,
-                10,
-                4
-              ],
-              "Color": [
-                0,
-                0.9,
-                1
-              ],
-              "Material": "Neon",
-              "CFrame": {
+            },
+            "Spawn3": {
+              "$className": "SpawnLocation",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  1,
+                  6
+                ],
                 "CFrame": {
-                  "position": [
-                    -12,
-                    5,
-                    0
-                  ],
-                  "orientation": [
-                    [
-                      1,
-                      0,
-                      0
+                  "CFrame": {
+                    "position": [
+                      8,
+                      0.5,
+                      106
                     ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
                     ]
-                  ]
-                }
+                  }
+                },
+                "Duration": 2,
+                "Material": "Neon",
+                "CastShadow": false
               }
-            }
-          },
-          "PillarEast": {
-            "$className": "Part",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                4,
-                10,
-                4
-              ],
-              "Color": [
-                1,
-                0.2,
-                0.35
-              ],
-              "Material": "Neon",
-              "CFrame": {
+            },
+            "Spawn4": {
+              "$className": "SpawnLocation",
+              "$properties": {
+                "Anchored": true,
+                "Size": [
+                  6,
+                  1,
+                  6
+                ],
                 "CFrame": {
-                  "position": [
-                    12,
-                    5,
-                    0
-                  ],
-                  "orientation": [
-                    [
-                      1,
-                      0,
-                      0
+                  "CFrame": {
+                    "position": [
+                      24,
+                      0.5,
+                      106
                     ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
+                    "orientation": [
+                      [
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1
+                      ]
                     ]
-                  ]
-                }
-              }
-            }
-          },
-          "SpawnNorth": {
-            "$className": "SpawnLocation",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                6,
-                1,
-                6
-              ],
-              "Duration": 2,
-              "Neutral": true,
-              "CFrame": {
-                "CFrame": {
-                  "position": [
-                    0,
-                    0.5,
-                    -45
-                  ],
-                  "orientation": [
-                    [
-                      1,
-                      0,
-                      0
-                    ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
-                    ]
-                  ]
-                }
-              }
-            }
-          },
-          "SpawnSouth": {
-            "$className": "SpawnLocation",
-            "$properties": {
-              "Anchored": true,
-              "Size": [
-                6,
-                1,
-                6
-              ],
-              "Duration": 2,
-              "Neutral": true,
-              "CFrame": {
-                "CFrame": {
-                  "position": [
-                    0,
-                    0.5,
-                    45
-                  ],
-                  "orientation": [
-                    [
-                      1,
-                      0,
-                      0
-                    ],
-                    [
-                      0,
-                      1,
-                      0
-                    ],
-                    [
-                      0,
-                      0,
-                      1
-                    ]
-                  ]
-                }
+                  }
+                },
+                "Duration": 2,
+                "Material": "Neon",
+                "CastShadow": false
               }
             }
           }

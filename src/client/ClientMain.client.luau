@@ -9,6 +9,7 @@
 --   InputController  --(apertou/soltou)-->  WeaponController
 --   WeaponController --(recuo)-->           CameraController
 --   WeaponController --(estado da arma)-->  UIController
+--   MatchController: placar, timer e resultado (independente dos outros)
 
 local Controllers = script.Parent:WaitForChild("Controllers")
 
@@ -16,9 +17,11 @@ local CameraController = require(Controllers:WaitForChild("CameraController"))
 local InputController = require(Controllers:WaitForChild("InputController"))
 local WeaponController = require(Controllers:WaitForChild("WeaponController"))
 local UIController = require(Controllers:WaitForChild("UIController"))
+local MatchController = require(Controllers:WaitForChild("MatchController"))
 
 CameraController.Init()
 UIController.Init()
+MatchController.Init()
 
 WeaponController.Init({
 	Camera = CameraController,

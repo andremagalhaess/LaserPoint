@@ -2,7 +2,8 @@
 -- Local no Studio: ServerScriptService > Services > WeaponService
 -- Roda em: servidor
 -- Depende de: WeaponConfig, WeaponState (ReplicatedStorage > Modules),
---             CombatService (recebido no Init), RemoteEvents em ReplicatedStorage > Remotes
+--             CombatService e MatchService (recebidos no Init),
+--             RemoteEvents em ReplicatedStorage > Remotes
 -- Usado por: Main (chama Init)
 --
 -- Este é o "juiz" dos tiros. O cliente diz "atirei daqui, nesta direção, e acho
@@ -13,11 +14,11 @@
 --
 -- Ordem das checagens de cada tiro (FireWeapon):
 --   1. Tipos dos dados (um cliente trapaceiro pode mandar qualquer coisa).
---   2. Atirador vivo.
+--   2. Atirador vivo e partida permitindo combate (no fim, ninguém atira).
 --   3. Cadência (limite de tiros por segundo, com folga para a internet).
 --   4. Energia e superaquecimento (WeaponState do servidor).
 --   5. Origem do tiro perto da cabeça do atirador.
---   6. Se alegou acerto: alvo é outro jogador vivo, ponto do acerto está na
+--   6. Se alegou acerto: alvo é um inimigo vivo (sem fogo amigo), ponto do acerto está na
 --      linha do tiro, dentro do alcance, perto do alvo no servidor, e não há
 --      parede no meio.
 -- Se 1 a 5 falham, o tiro é ignorado e o cliente recebe o estado real da arma.
@@ -50,6 +51,7 @@ local LOG_REJECTIONS = true -- mostra no Output os tiros recusados (útil nos te
 local WeaponService = {}
 
 local CombatService -- recebido no Init
+local MatchService -- recebido no Init
 local defaultConfig = WeaponConfig[WeaponConfig.Default]
 local maxShotsPerWindow = math.floor(defaultConfig.FireRate / 60 * RATE_WINDOW * FIRE_RATE_TOLERANCE) + 1
 
@@ -125,6 +127,9 @@ local function validateHit(shooter, origin, direction, hitPart, hitPosition, ran
 	end
 	if targetPlayer == shooter then
 		return nil, "acertou a si mesmo"
+	end
+	if shooter.Team ~= nil and targetPlayer.Team == shooter.Team then
+		return nil, "mesmo time (sem fogo amigo)"
 	end
 	local targetHumanoid = getAliveHumanoid(targetCharacter)
 	if not targetHumanoid then
@@ -282,6 +287,9 @@ local function onFireWeapon(player, origin, direction, hitPart, hitPosition)
 	if not humanoid or not head then
 		return reject(player, data, "atirador morto")
 	end
+	if MatchService and not MatchService.IsCombatEnabled() then
+		return -- partida encerrada: ignora em silêncio
+	end
 
 	local now = os.clock()
 	local config = data.State.Config
@@ -346,8 +354,9 @@ end
 -- Inicialização
 -- ===================================================================
 
-function WeaponService.Init(combatService)
+function WeaponService.Init(combatService, matchService)
 	CombatService = combatService
+	MatchService = matchService
 
 	Players.PlayerAdded:Connect(onPlayerAdded)
 	Players.PlayerRemoving:Connect(onPlayerRemoving)

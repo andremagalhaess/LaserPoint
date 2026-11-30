@@ -205,7 +205,7 @@ local function buildHud()
 	local elimination = create("TextLabel", {
 		Name = "Elimination",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 60),
+		Position = UDim2.new(0.5, 0, 0, 90), -- abaixo do placar da partida
 		Size = UDim2.fromOffset(420, 28),
 		BackgroundTransparency = 1,
 		Text = "",

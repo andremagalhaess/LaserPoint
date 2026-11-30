@@ -7,17 +7,22 @@
 -- começa e quem depende de quem.
 --
 -- Ordem:
---   1. CombatService (não depende de ninguém)
---   2. WeaponService (precisa do CombatService para aplicar dano)
+--   1. CombatService    (não depende de ninguém)
+--   2. WeaponService    (usa CombatService para dano e MatchService para saber se pode atirar)
+--   3. MatchService     (usa CharacterService para o visual e escuta CombatService.Eliminated)
 --
--- Serviços futuros (MatchService, DataService...) entram aqui, na fase deles.
+-- CharacterService não tem Init: é só um conjunto de funções.
+-- Serviços futuros (DataService, RankService...) entram aqui, na fase deles.
 
 local Services = script.Parent:WaitForChild("Services")
 
+local CharacterService = require(Services:WaitForChild("CharacterService"))
 local CombatService = require(Services:WaitForChild("CombatService"))
+local MatchService = require(Services:WaitForChild("MatchService"))
 local WeaponService = require(Services:WaitForChild("WeaponService"))
 
 CombatService.Init()
-WeaponService.Init(CombatService)
+WeaponService.Init(CombatService, MatchService)
+MatchService.Init(CharacterService, CombatService)
 
 print("[LaserPoint] Servidor iniciado")
