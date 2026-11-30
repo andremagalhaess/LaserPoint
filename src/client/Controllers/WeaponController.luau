@@ -62,7 +62,8 @@ local viewmodelKick = 0
 -- ===================================================================
 
 -- Desenha um laser de "from" até "to" que some rapidamente.
-local function drawTracer(from, to)
+-- color é opcional: sem ela, usa a cor da arma.
+local function drawTracer(from, to, color)
 	local distance = (to - from).Magnitude
 	if distance < 0.1 then
 		return
@@ -74,7 +75,7 @@ local function drawTracer(from, to)
 	beam.CanTouch = false
 	beam.CastShadow = false
 	beam.Material = Enum.Material.Neon
-	beam.Color = config.TracerColor
+	beam.Color = color or config.TracerColor
 	beam.Size = Vector3.new(TRACER_WIDTH, TRACER_WIDTH, distance)
 	-- lookAt aponta o -Z da peça para "to"; andamos metade do caminho.
 	beam.CFrame = CFrame.lookAt(from, to) * CFrame.new(0, 0, -distance / 2)
@@ -156,11 +157,19 @@ end
 -- O tiro
 -- ===================================================================
 
--- Sobe na hierarquia a partir da parte atingida procurando um personagem
--- (um Model com Humanoid). Só mandamos hitPart ao servidor se for um.
-local function isCharacterPart(part)
+-- Sobe na hierarquia a partir da parte atingida procurando o personagem de
+-- um INIMIGO. Só mandamos hitPart ao servidor nesse caso: aliados não levam
+-- dano (o servidor confere de novo, isto só evita mensagens inúteis).
+local function isEnemyPart(part)
 	local model = part:FindFirstAncestorOfClass("Model")
-	return model ~= nil and model:FindFirstChildOfClass("Humanoid") ~= nil
+	if not model or not model:FindFirstChildOfClass("Humanoid") then
+		return false
+	end
+	local owner = Players:GetPlayerFromCharacter(model)
+	if owner and player.Team ~= nil and owner.Team == player.Team then
+		return false
+	end
+	return true
 end
 
 local function fire(now)
@@ -190,7 +199,7 @@ local function fire(now)
 	if result then
 		hitPosition = result.Position
 		endPoint = result.Position
-		if isCharacterPart(result.Instance) then
+		if isEnemyPart(result.Instance) then
 			hitPart = result.Instance
 		end
 	end
@@ -230,7 +239,9 @@ local function onShotFired(shooter, origin, endPoint)
 	if muzzle then
 		from = muzzle.WorldPosition
 	end
-	drawTracer(from, endPoint)
+	-- Laser na cor do time de quem atirou (ajuda a ler o combate).
+	local teamColor = shooter and shooter.Team and shooter.Team.TeamColor.Color
+	drawTracer(from, endPoint, teamColor)
 end
 
 local function onCharacterAdded(character)

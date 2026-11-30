@@ -4,7 +4,8 @@
 -- Depende de: nada (só serviços do Roblox e o RemoteEvent PlayerEliminated)
 -- Usado por: Main (chama Init) e WeaponService (chama ApplyDamage)
 --
--- Responsável por vida, dano, eliminação e respawn.
+-- Responsável por vida, dano e eliminação. O respawn e a pontuação ficam no
+-- MatchService, que escuta o evento CombatService.Eliminated.
 --
 -- A vida usa o Humanoid.Health do próprio Roblox. Só o servidor altera esse
 -- valor, e o Roblox replica para todos os clientes automaticamente. Por isso
@@ -17,9 +18,14 @@ local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local PlayerEliminated = Remotes:WaitForChild("PlayerEliminated")
 
 local MAX_HEALTH = 100
-local RESPAWN_TIME = 3 -- segundos, definido no GDD (Team Deathmatch)
 
 local CombatService = {}
+
+-- Evento disparado a cada eliminação: Eliminated:Connect(function(killer, victim) ... end)
+-- killer pode ser nil. Um BindableEvent é a forma nativa do Roblox de criar
+-- um evento entre scripts do mesmo lado (aqui, servidor com servidor).
+local eliminatedEvent = Instance.new("BindableEvent")
+CombatService.Eliminated = eliminatedEvent.Event
 
 -- Guarda quem deu o último dano em cada Humanoid, para saber quem eliminou.
 -- __mode = "k" deixa a tabela "fraca": quando o Humanoid é destruído no
@@ -37,6 +43,7 @@ local function onCharacterAdded(player, character)
 		lastAttacker[humanoid] = nil
 		-- killer pode ser nil (por exemplo, se caiu do mapa).
 		PlayerEliminated:FireAllClients(killer, player)
+		eliminatedEvent:Fire(killer, player)
 		if killer then
 			print(string.format("[CombatService] %s eliminou %s", killer.Name, player.Name))
 		else
@@ -55,10 +62,6 @@ local function onPlayerAdded(player)
 end
 
 function CombatService.Init()
-	-- Respawn nativo do Roblox: o personagem volta sozinho depois de RESPAWN_TIME.
-	-- Na Fase 3, o MatchService assume os spawns por time.
-	Players.RespawnTime = RESPAWN_TIME
-
 	Players.PlayerAdded:Connect(onPlayerAdded)
 	for _, player in ipairs(Players:GetPlayers()) do
 		onPlayerAdded(player)
