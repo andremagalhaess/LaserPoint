@@ -21,7 +21,7 @@ MatchConfig.Teams = {
 		Name = "Azul",
 		BrickColor = BrickColor.new("Cyan"),
 		Accent = Color3.fromRGB(0, 229, 255),
-		Body = Color3.fromRGB(26, 30, 46),
+		Body = Color3.fromRGB(58, 72, 112),
 		SpawnFolder = "SpawnsAzul",
 	},
 	{
@@ -29,7 +29,7 @@ MatchConfig.Teams = {
 		Name = "Vermelho",
 		BrickColor = BrickColor.new("Really red"),
 		Accent = Color3.fromRGB(255, 50, 90),
-		Body = Color3.fromRGB(40, 24, 34),
+		Body = Color3.fromRGB(104, 48, 64),
 		SpawnFolder = "SpawnsVermelho",
 	},
 }

@@ -2,7 +2,7 @@
 
 FPS competitivo futurista para Roblox. **Aim. Adapt. Dominate.**
 
-Status: **Fase 1, Combat Prototype.** Dois jogadores entram numa arena de teste e se enfrentam com a Pulse Rifle. Quem decide disparo, acerto, dano e eliminação é o servidor.
+Status: **Fases 1 a 4 do MVP.** Team Deathmatch (Azul x Vermelho) no mapa NEXUS, com a Pulse Rifle, personagens padronizados por time, placar, timer e tela de resultado. Quem decide disparo, acerto, dano, eliminação e pontuação é o servidor. Próxima fase: XP e salvamento (DataStore).
 
 Plano da arquitetura: [LASERPOINT — Fase 1: Arquitetura do Combat Prototype](https://claude.ai/artifact/4UuZFCeSUpJAh2GM3x35Em)
 
@@ -48,9 +48,12 @@ Importante: com o Rojo conectado, os scripts que vêm de `src/` devem ser editad
 | --- | --- | --- |
 | `src/shared/WeaponConfig.luau` | ReplicatedStorage > Modules > WeaponConfig | ModuleScript |
 | `src/shared/WeaponState.luau` | ReplicatedStorage > Modules > WeaponState | ModuleScript |
+| `src/shared/MatchConfig.luau` | ReplicatedStorage > Modules > MatchConfig | ModuleScript |
 | `src/server/Main.server.luau` | ServerScriptService > Main | Script |
 | `src/server/Services/WeaponService.luau` | ServerScriptService > Services > WeaponService | ModuleScript |
 | `src/server/Services/CombatService.luau` | ServerScriptService > Services > CombatService | ModuleScript |
+| `src/server/Services/MatchService.luau` | ServerScriptService > Services > MatchService | ModuleScript |
+| `src/server/Services/CharacterService.luau` | ServerScriptService > Services > CharacterService | ModuleScript |
 | `src/client/ClientMain.client.luau` | StarterPlayer > StarterPlayerScripts > ClientMain | LocalScript |
 | `src/client/Controllers/*.luau` | StarterPlayer > StarterPlayerScripts > Controllers | ModuleScripts |
 | `src/character/Health.server.luau` | StarterPlayer > StarterCharacterScripts > Health | Script (vazio) |
@@ -59,9 +62,11 @@ O sufixo do arquivo define o tipo: `.server.luau` vira Script, `.client.luau` vi
 
 Os objetos que não são código também estão em `default.project.json`:
 
-- `ReplicatedStorage > Remotes`: os RemoteEvents `FireWeapon`, `ShotFired`, `HitConfirmed`, `WeaponStateSync` e `PlayerEliminated`.
-- `StarterPlayer.CameraMode = LockFirstPerson`.
-- `Workspace > Maps > TestArena`: chão, 5 coberturas, 2 pilares neon e 2 SpawnLocations com 2 s de proteção.
+- `ReplicatedStorage > Remotes`: os RemoteEvents `FireWeapon`, `ShotFired`, `HitConfirmed`, `WeaponStateSync`, `PlayerEliminated` e `MatchEnded`.
+- `ReplicatedStorage > MatchState`: um Configuration cujos atributos (`State`, `BlueScore`, `RedScore`, `EndTime`, `Countdown`) o servidor grava e o Roblox replica para todos.
+- `StarterPlayer.CameraMode = LockFirstPerson` e `Players.CharacterAutoLoads = false` (o `MatchService` decide quando cada um nasce).
+- `Teams` (os times são criados por código), `Lighting` (fim de tarde, bloom leve).
+- `Workspace > Maps > Nexus`: o mapa NEXUS, com 3 rotas (oeste com plataforma elevada, meio com o núcleo, leste com canos), salas de spawn com 3 portas e as pastas `SpawnsAzul` e `SpawnsVermelho` (4 spawns cada, 2 s de proteção).
 
 ## Como os scripts se conectam
 
@@ -69,10 +74,13 @@ Os objetos que não são código também estão em `default.project.json`:
 Servidor                                  Cliente
 Main                                      ClientMain
 ├─ CombatService  (vida, dano, morte)     ├─ CameraController  (FOV, recuo)
-└─ WeaponService  (valida tiros)          ├─ InputController   (mouse / botão de toque / R2)
-     └─ usa CombatService.ApplyDamage     ├─ WeaponController  (tiro, laser, viewmodel)
-                                          └─ UIController      (HUD)
-Compartilhado: WeaponConfig, WeaponState
+├─ WeaponService  (valida tiros)          ├─ InputController   (mouse / botão de toque / R2)
+│    └─ usa CombatService.ApplyDamage     ├─ WeaponController  (tiro, laser, viewmodel)
+└─ MatchService   (times, partida,        ├─ UIController      (HUD de combate)
+     │             placar, respawn)       └─ MatchController   (placar, timer, resultado)
+     ├─ escuta CombatService.Eliminated
+     └─ usa CharacterService (visual do time)
+Compartilhado: WeaponConfig, WeaponState, MatchConfig
 ```
 
 Caminho de um tiro:
@@ -83,7 +91,16 @@ Caminho de um tiro:
 4. Se o tiro valeu, o `CombatService` aplica o dano da `WeaponConfig` do servidor. O servidor manda `ShotFired` aos outros jogadores e `HitConfirmed` ao atirador.
 5. Se o tiro foi recusado, o servidor manda `WeaponStateSync` com o estado real da arma, e o HUD se corrige.
 
-## Teste da Fase 1
+## A partida (Team Deathmatch)
+
+1. **Aguardando:** com menos de 2 jogadores dá para treinar, mas nada conta.
+2. **Contagem:** 5 s. Se alguém sair, volta a aguardar.
+3. **Em andamento:** os times são rebalanceados, o placar zera e todos nascem na base do time. Vence quem chegar a 40 eliminações, ou quem tiver mais quando os 5 minutos acabarem (empate se igual).
+4. **Fim:** ninguém atira, aparece a tela de resultado por 10 s e tudo recomeça.
+
+Não existe fogo amigo. Os valores ficam em `MatchConfig`.
+
+## Teste
 
 Na aba **Test**, em *Clients and Servers*, escolha **2 jogadores** e clique em **Start**.
 
@@ -94,16 +111,21 @@ Na aba **Test**, em *Clients and Servers*, escolha **2 jogadores** e clique em *
 - [ ] Cada jogador vê o laser do outro saindo da arma dele.
 - [ ] 6 acertos eliminam. O hitmarker fica vermelho no tiro que elimina e o aviso de eliminação aparece no topo.
 - [ ] Atirar através de uma cobertura não causa dano (o Output do servidor mostra "parede no caminho").
-- [ ] Quem morre volta em 3 s, com vida, energia e calor zerados.
+- [ ] Quem morre volta em 3 s na base do time, com vida, energia e calor zerados.
+- [ ] Os dois ficam em times diferentes, com corpo, capacete e faixas na cor do time.
+- [ ] Com 2 jogadores aparece "Começa em 5" e depois o timer de 5:00.
+- [ ] Cada eliminação soma 1 no placar do time e aparece em Kills/Deaths na lista (Tab).
+- [ ] No fim aparece VITÓRIA ou DERROTA, o placar, o seu desempenho e o top 5. 10 s depois começa outra partida.
 - [ ] Logo depois de nascer, o jogador não leva dano por 2 s (escudo de proteção).
 - [ ] No emulador de celular (aba **Test > Device**), aparece o botão FIRE e ele atira.
 - [ ] Com lag simulado (**File > Studio Settings > Network > Incoming Replication Lag** = 0.1), acertos em alvos andando ainda contam.
 
 Os tiros recusados aparecem em amarelo no Output do servidor. Para desligar esse log, mude `LOG_REJECTIONS` em `WeaponService`.
 
-## Limites conhecidos da Fase 1
+## Limites conhecidos
 
 - **Tolerância a lag:** o servidor aceita um acerto até ~5 studs fora da posição atual do alvo. Um trapaceiro pode "puxar" acertos dentro dessa folga, mas não pode atravessar paredes, atirar mais rápido, ignorar o calor nem mudar o dano. Se os testes mostrarem acertos injustos, a melhoria seguinte é guardar o histórico de posições dos últimos 1 s.
 - **Cadência em FPS baixo:** o cliente atira no frame em que o intervalo passou. A 30 FPS, a cadência real fica um pouco abaixo de 450 por minuto.
 - **Previsão do cliente:** no limite do superaquecimento, o cliente pode disparar um tiro que o servidor recusa. O laser aparece, mas não dá dano, e o HUD se corrige em seguida.
-- **Arena de teste:** a arena é definida em `default.project.json` só para a Fase 1. O mapa NEXUS (Fase 3) vai ser construído no Studio.
+- **Mapa em código:** o NEXUS é feito de blocos definidos em `default.project.json`. Para mudar o layout, edite lá e gere o place de novo. Arte final (modelos, texturas) fica para depois do MVP.
+- **Fogo amigo no cliente:** o cliente não manda acertos em aliados, e o servidor recusa de novo. O laser ainda atravessa visualmente.

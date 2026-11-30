@@ -63,6 +63,15 @@ local viewmodelKick = 0
 
 -- Desenha um laser de "from" até "to" que some rapidamente.
 -- color é opcional: sem ela, usa a cor da arma.
+-- Cor do seu laser: a do seu time (igual ao que os outros veem) ou, sem
+-- time, a cor da arma.
+local function myColor()
+	if player.Team then
+		return player.Team.TeamColor.Color
+	end
+	return config.TracerColor
+end
+
 local function drawTracer(from, to, color)
 	local distance = (to - from).Magnitude
 	if distance < 0.1 then
@@ -75,7 +84,7 @@ local function drawTracer(from, to, color)
 	beam.CanTouch = false
 	beam.CastShadow = false
 	beam.Material = Enum.Material.Neon
-	beam.Color = color or config.TracerColor
+	beam.Color = color or myColor()
 	beam.Size = Vector3.new(TRACER_WIDTH, TRACER_WIDTH, distance)
 	-- lookAt aponta o -Z da peça para "to"; andamos metade do caminho.
 	beam.CFrame = CFrame.lookAt(from, to) * CFrame.new(0, 0, -distance / 2)
@@ -98,8 +107,9 @@ local function createViewmodel(camera)
 	local strip = Instance.new("Part")
 	strip.Name = "ViewmodelStrip"
 	strip.Size = Vector3.new(0.1, 0.1, 1.6)
-	strip.Color = config.TracerColor
-	strip.Material = Enum.Material.Neon
+	strip.Color = myColor()
+	-- SmoothPlastic, não Neon: colado na câmera, o Neon vira um borrão de brilho.
+	strip.Material = Enum.Material.SmoothPlastic
 
 	for _, part in ipairs({ body, strip }) do
 		part.Anchored = true
@@ -116,7 +126,7 @@ local function createViewmodel(camera)
 	muzzle.Parent = body
 
 	local flash = Instance.new("PointLight")
-	flash.Color = config.TracerColor
+	flash.Color = myColor()
 	flash.Range = 8
 	flash.Brightness = 3
 	flash.Enabled = false
@@ -149,6 +159,11 @@ local function updateViewmodel(dt)
 
 	viewmodelKick = viewmodelKick * math.exp(-15 * dt)
 	local cf = camera.CFrame * VIEWMODEL_OFFSET * CFrame.new(0, 0, viewmodelKick)
+	-- A cor acompanha o time (ele pode mudar entre partidas).
+	local color = myColor()
+	viewmodel.Strip.Color = color
+	viewmodel.Flash.Color = color
+
 	viewmodel.Body.CFrame = cf
 	viewmodel.Strip.CFrame = cf * CFrame.new(0, 0.22, 0)
 end

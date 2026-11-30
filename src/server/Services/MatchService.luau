@@ -136,13 +136,20 @@ end
 local function createLeaderstats(player)
 	local stats = Instance.new("Folder")
 	stats.Name = "leaderstats" -- este nome exato faz o Roblox mostrar na lista
+	-- A pasta entra no jogador ANTES dos valores: a lista do Roblox mostra as
+	-- colunas na ordem em que chegam, e assim Kills vem sempre primeiro.
+	stats.Parent = player
 	local kills = Instance.new("IntValue")
 	kills.Name = "Kills"
+	-- IsPrimary faz a lista ordenar os jogadores por Kills.
+	local primary = Instance.new("BoolValue")
+	primary.Name = "IsPrimary"
+	primary.Value = true
+	primary.Parent = kills
 	kills.Parent = stats
 	local deaths = Instance.new("IntValue")
 	deaths.Name = "Deaths"
 	deaths.Parent = stats
-	stats.Parent = player
 end
 
 local function addStat(player, statName)
